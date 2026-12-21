@@ -23,3 +23,15 @@ SELECT 'sellers', COUNT(*) FROM olist_sellers_dataset
 UNION ALL
 SELECT 'product_category_name_translation', COUNT(*) FROM product_category_name_translation
 ORDER BY table_name;
+
+
+-- Uiniqueness checking
+select * from olist_customers_dataset; 
+
+select count(distinct(customer_unique_id)) from olist_customers_dataset; 
+
+-- Checking missing values
+
+select count(*) as total_rows, 
+count(*) filter (where order_id is null) as missing_orderId from olist_orders_dataset;
+
